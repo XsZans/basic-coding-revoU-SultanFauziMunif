@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Todo List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="gradient-bg min-h-screen">
+    <!-- Main Container -->
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <!-- Todo Card -->
+        <div class="w-full max-w-2xl bg-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Header -->
+            <div class="bg-slate-700 p-6 text-center">
+                <h1 class="text-2xl font-bold text-white">Todo List</h1>
+            </div>
+
+            <!-- Form Section -->
+            <div class="p-6 space-y-4">
+                <!-- Alert -->
+                <div id="alert-custom" class="hidden">
+                    <p class="custom-alert">
+                        <!-- Pesan akan diisi oleh JavaScript -->
+                    </p>
+                </div>
+
+                <!-- Input Form -->
+                <form id="todo-form" class="space-y-4">
+                    <div class="flex gap-3">
+                        <div class="flex-1">
+                            <input type="text" id="todo-input" placeholder="Add a todo ..."
+                                class="w-full bg-slate-700 text-white placeholder-slate-400 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div class="w-40">
+                            <input type="date" id="date-input"
+                                class="w-full bg-slate-700 text-white border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <button type="submit" id="add-button"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg btn-hover transition-all duration-200">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col gap-3">
+                        <div class="flex gap-3">
+                            <div id="filter-container" class="flex-1 flex gap-3">
+                                <button id="filter-button" type="button"
+                                    class="bg-slate-600 hover:bg-slate-500 text-white px-4 py-2 rounded-lg btn-hover text-sm inline-flex items-center">
+                                    <i class="fas fa-search mr-2"></i>SEARCH
+                                </button>
+                            </div>
+                            <button type="button" id="delete-button"
+                                class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg btn-hover text-sm inline-flex items-center">
+                                <i class="fas fa-trash mr-2"></i>DELETE ALL
+                            </button>
+                        </div>
+
+                        <!-- Search Container (hidden by default) -->
+                        <div id="search-container" class="hidden slide-down">
+                            <div class="relative">
+                                <input type="text" id="search-input" placeholder="Search tasks..."
+                                    class="w-full bg-slate-700 text-white placeholder-slate-400 border border-slate-600 rounded-lg px-4 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <button id="close-search"
+                                    class="absolute right-2 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-white">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Task List Header -->
+            <div class="px-6 pb-2">
+                <div class="grid grid-cols-4 gap-4 text-slate-400 text-sm font-medium uppercase tracking-wider">
+                    <div class="col-span-2">TASK</div>
+                    <div>DUE DATE</div>
+                    <div class="text-center">ACTIONS</div>
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <div class="px-6 pb-6">
+                <ul id="task-list" class="space-y-2 min-h-[100px]">
+                    <li class="text-center text-slate-400 py-8">
+                        <i class="fas fa-clipboard-list text-3xl mb-2"></i>
+                        <p>No task found</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
